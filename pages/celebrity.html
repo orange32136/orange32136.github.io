@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>巴蜀IP分类汇总 - 巴蜀文化IP矩阵</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f5f0;
+            font-family: "SimHei", "黑体", sans-serif;
+        }
+
+        .back-home {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #a0522d;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            z-index: 999;
+        }
+
+        .header {
+            background-color: rgba(205, 133, 63, 0.8);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .ip-category {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 2px solid #cd853f;
+        }
+
+        .category-title {
+            color: #a0522d;
+            border-bottom: 3px solid #cd853f;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .ip-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f9f6f1;
+            border-radius: 8px;
+            margin: 10px 0;
+            transition: transform 0.3s;
+        }
+
+            .ip-item:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            }
+
+        .ip-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .ip-info {
+            flex: 1;
+        }
+
+        .ip-name {
+            font-size: 1.2rem;
+            color: #a0522d;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .ip-link {
+            color: #cd853f;
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid #cd853f;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+            .ip-link:hover {
+                background-color: #cd853f;
+                color: white;
+            }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-home">← 返回首页</a>
+    <div class="header">
+        <h1>巴蜀文化IP分类汇总</h1>
+        <p>系统梳理巴蜀历史名人、文化地标、文旅线路核心IP</p>
+    </div>
+
+    <!-- 历史名人IP -->
+    <div class="ip-category">
+        <h2 class="category-title">历史名人IP</h2>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/yanjunping/200/200" class="ip-img" alt="严君平">
+            <div class="ip-info">
+                <div class="ip-name">严君平</div>
+                <div class="ip-desc">西汉道家学者、思想家，巴蜀道家文化核心代表</div>
+                <a href="../ip-details/celebrities/yanjunping.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/luoxiahong/200/200" class="ip-img" alt="落下闳">
+            <div class="ip-info">
+                <div class="ip-name">落下闳</div>
+                <div class="ip-desc">西汉天文学家，创制《太初历》，被尊为春节老人</div>
+                <a href="../ip-details/celebrities/luoxiahong.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/libing/200/200" class="ip-img" alt="李冰">
+            <div class="ip-info">
+                <div class="ip-name">李冰</div>
+                <div class="ip-desc">战国水利专家，主持修建都江堰水利工程</div>
+                <a href="../ip-details/celebrities/libing.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文化地标IP -->
+    <div class="ip-category">
+        <h2 class="category-title">文化地标IP</h2>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/qingchengshan/200/200" class="ip-img" alt="青城山">
+            <div class="ip-info">
+                <div class="ip-name">青城山</div>
+                <div class="ip-desc">道教发源地之一，严君平曾在此研学的核心地标</div>
+                <a href="../ip-details/landmarks/qingchengshan.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/dujiangyan/200/200" class="ip-img" alt="都江堰">
+            <div class="ip-info">
+                <div class="ip-name">都江堰</div>
+                <div class="ip-desc">世界最古老水利工程，李冰治水文化的核心地标</div>
+                <a href="../ip-details/landmarks/dujiangyan.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/yongling/200/200" class="ip-img" alt="永陵">
+            <div class="ip-info">
+                <div class="ip-name">永陵</div>
+                <div class="ip-desc">中国唯一地上皇陵，五代文化核心地标</div>
+                <a href="../ip-details/landmarks/yongling.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 文旅线路IP -->
+    <div class="ip-category">
+        <h2 class="category-title">文旅线路IP</h2>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/yanjunping-route/200/200" class="ip-img" alt="严君平文化旅游线路">
+            <div class="ip-info">
+                <div class="ip-name">严君平文化旅游线路</div>
+                <div class="ip-desc">途经君平街、严君平故居、青羊宫的道家文化体验游</div>
+                <a href="../ip-details/routes/yanjunping-route.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/daojia-deep-route/200/200" class="ip-img" alt="巴蜀道家文化深度游">
+            <div class="ip-info">
+                <div class="ip-name">巴蜀道家文化深度游</div>
+                <div class="ip-desc">串联严君平故居、青城山的3天道家文化深度体验</div>
+                <a href="../ip-details/routes/daojia-deep-route.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+        <div class="ip-item">
+            <img src="https://picsum.photos/seed/shuili-route/200/200" class="ip-img" alt="巴蜀水利文化研学游">
+            <div class="ip-info">
+                <div class="ip-name">巴蜀水利文化研学游</div>
+                <div class="ip-desc">探访都江堰、学习李冰治水理念的研学线路</div>
+                <a href="../ip-details/routes/shuili-route.html" class="ip-link">查看详情</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

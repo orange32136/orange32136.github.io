@@ -1,0 +1,81 @@
+[
+    {
+        "name": "严君平",
+        "type": "历史名人IP",
+        "intro": "西汉道家学者",
+        "link": "ip-details/celebrities/yanjunping.html"
+    },
+    {
+        "name": "青城山",
+        "type": "文化地标IP",
+        "intro": "道教发源地",
+        "link": "ip-details/landmarks/qingchengshan.html"
+    },
+    {
+        "name": "严君平文化旅游线路",
+        "type": "文旅线路IP",
+        "intro": "道家文化体验游",
+        "link": "ip-details/routes/yanjunping-route.html"
+    },
+    {
+        "name": "落下闳",
+        "type": "历史名人IP",
+        "intro": "西汉天文学家",
+        "link": "ip-details/celebrities/luoxiahong.html"
+    },
+    {
+        "name": "李冰",
+        "type": "历史名人IP",
+        "intro": "战国水利专家",
+        "link": "ip-details/celebrities/libing.html"
+    },
+    {
+        "name": "都江堰",
+        "type": "文化地标IP",
+        "intro": "世界水利奇迹",
+        "link": "ip-details/landmarks/dujiangyan.html"
+    },
+    // 新增特色产品搜索条目
+    {
+        "name": "严君平《老子指归》手抄本",
+        "type": "文创产品",
+        "intro": "夹江宣纸+非遗书法+青羊宫联名印章",
+        "link": "pages/product.html#product1"
+    },
+    {
+        "name": "落下闳天文科普套装",
+        "type": "文创产品",
+        "intro": "浑天仪模型+二十四节气手册+春节绘本",
+        "link": "pages/product.html#product2"
+    },
+    {
+        "name": "李冰治水工程模型",
+        "type": "文创产品",
+        "intro": "1:200微缩都江堰+水流模拟原理",
+        "link": "pages/product.html#product3"
+    },
+    {
+        "name": "巴蜀IP联名茶具",
+        "type": "文旅周边",
+        "intro": "雅安荥经砂器+青城山道家主题礼盒",
+        "link": "pages/product.html#product4"
+    },
+    {
+        "name": "巴蜀IP数字藏品",
+        "type": "数字文创",
+        "intro": "名人NFT+线下研学体验权益",
+        "link": "pages/product.html#product5"
+    },
+    {
+        "name": "IP主题研学手册",
+        "type": "定制产品",
+        "intro": "学校定制+打卡印章+知识问答模块",
+        "link": "pages/product.html#product6"
+    },
+    {
+        "name": "企业IP联名礼盒",
+        "type": "定制产品",
+        "intro": "蜀绣/竹编+巴蜀IP文创+企业LOGO定制",
+        "link": "pages/product.html#product7"
+    }
+]

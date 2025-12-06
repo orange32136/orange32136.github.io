@@ -1,0 +1,485 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>巴蜀文化IP特色产品</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5dc;
+            font-family: "SimHei", "黑体", sans-serif;
+        }
+
+        .header {
+            background-color: #a0522d;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        .product-card {
+            margin: 20px 0;
+            border: 2px solid #cd853f;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: white;
+        }
+
+        .product-title {
+            color: #a0522d;
+            font-weight: bold;
+            border-bottom: 2px solid #cd853f;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .product-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: center;
+        }
+
+        .product-img {
+            flex: 0 0 200px;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+            .product-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+        .product-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            color: #a0522d;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: #d9534f;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-tag {
+            display: inline-block;
+            background-color: #cd853f;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        /* 购买/预订按钮样式 */
+        .buy-btn {
+            background-color: #d9534f;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+            .buy-btn:hover {
+                background-color: #c9302c;
+                color: white;
+            }
+
+        .book-btn {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+            .book-btn:hover {
+                background-color: #449d44;
+                color: white;
+            }
+        /* 弹窗样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid #cd853f;
+        }
+
+        .modal-title {
+            color: #a0522d;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        .close-btn {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+            .close-btn:hover {
+                color: #a0522d;
+            }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cd853f;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #a0522d;
+            color: white;
+            border: none;
+            padding: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+            .submit-btn:hover {
+                background-color: #cd853f;
+            }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: #a0522d;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            z-index: 9999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+            .back-btn:hover {
+                color: white;
+                background-color: #cd853f;
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-btn">← 返回首页</a>
+
+    <div class="header">
+        <h1>巴蜀文化IP特色产品</h1>
+        <p>基于严君平、落下闳、李冰等IP打造的文创/文旅/实用类产品</p>
+    </div>
+
+    <div class="container mt-5">
+        <!-- 文创类产品 -->
+        <div class="product-card">
+            <h3 class="product-title">文创类产品</h3>
+            <div class="product-item" id="product1">
+                <div class="product-img">
+                    <img src="https://picsum.photos/seed/product1/600/400" alt="严君平《老子指归》手抄本">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">严君平《老子指归》手抄本</div>
+                    <div class="product-tag">道家文化</div>
+                    <div class="product-tag">非遗书法</div>
+                    <div class="product-desc">采用四川夹江宣纸印制，收录严君平《老子指归》经典篇目，搭配非遗传承人手抄注解，附赠青羊宫联名印章，适合文化收藏、研学礼品。</div>
+                    <div class="product-price">售价：198元/套</div>
+                    <button class="buy-btn" onclick="openBuyModal('严君平《老子指归》手抄本', 198)">立即购买</button>
+                    <button class="book-btn" onclick="openBookModal('严君平《老子指归》手抄本')">预订（量大优惠）</button>
+                </div>
+            </div>
+            <div class="product-item" id="product2">
+                <div class="product-img">
+                    <img src="https://picsum.photos/seed/product2/600/400" alt="落下闳天文科普套装">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">落下闳天文科普套装</div>
+                    <div class="product-tag">天文科普</div>
+                    <div class="product-tag">亲子研学</div>
+                    <div class="product-desc">包含浑天仪拼装模型、二十四节气历法手册、春节起源绘本，还原落下闳制历核心原理，适配中小学天文研学课程。</div>
+                    <div class="product-price">售价：128元/套</div>
+                    <button class="buy-btn" onclick="openBuyModal('落下闳天文科普套装', 128)">立即购买</button>
+                    <button class="book-btn" onclick="openBookModal('落下闳天文科普套装')">预订（量大优惠）</button>
+                </div>
+            </div>
+            <div class="product-item" id="product3">
+                <div class="product-img">
+                    <img src="https://picsum.photos/seed/product3/600/400" alt="李冰治水工程模型">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">李冰治水工程模型（都江堰微缩版）</div>
+                    <div class="product-tag">水利科普</div>
+                    <div class="product-tag">教具</div>
+                    <div class="product-desc">1:200微缩还原都江堰鱼嘴、飞沙堰、宝瓶口核心结构，可模拟水流分水原理，适配学校水利科普、展厅展示。</div>
+                    <div class="product-price">售价：298元/套</div>
+                    <button class="buy-btn" onclick="openBuyModal('李冰治水工程模型', 298)">立即购买</button>
+                    <button class="book-btn" onclick="openBookModal('李冰治水工程模型')">预订（量大优惠）</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 文旅周边类 -->
+        <div class="product-card">
+            <h3 class="product-title">文旅周边类</h3>
+            <div class="product-item" id="product4">
+                <div class="product-img">
+                    <img src="https://picsum.photos/seed/product4/600/400" alt="巴蜀IP联名茶具">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">巴蜀IP联名茶具（青城山道家主题）</div>
+                    <div class="product-tag">文旅纪念</div>
+                    <div class="product-tag">实用礼品</div>
+                    <div class="product-desc">采用雅安荥经砂器工艺，杯身篆刻严君平道家语录，搭配青城山联名礼盒，适合景区售卖、企业伴手礼。</div>
+                    <div class="product-price">售价：258元/套（一壶四杯）</div>
+                    <button class="buy-btn" onclick="openBuyModal('巴蜀IP联名茶具', 258)">立即购买</button>
+                    <button class="book-btn" onclick="openBookModal('巴蜀IP联名茶具')">预订（量大优惠）</button>
+                </div>
+            </div>
+            <div class="product-item" id="product5">
+                <div class="product-img">
+                    <img src="https://picsum.photos/seed/product5/600/400" alt="巴蜀IP数字藏品">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">巴蜀IP数字藏品（名人系列NFT）</div>
+                    <div class="product-tag">数字文创</div>
+                    <div class="product-tag">收藏</div>
+                    <div class="product-desc">包含严君平、落下闳、李冰三位名人数字画像，绑定线下研学体验权益，可用于文旅宣传、数字藏品发售。</div>
+                    <div class="product-price">售价：99元/份</div>
+                    <button class="buy-btn" onclick="openBuyModal('巴蜀IP数字藏品', 99)">立即购买</button>
+                    <button class="book-btn" onclick="openBookModal('巴蜀IP数字藏品')">预订（批量发售）</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 定制类产品 -->
+        <div class="product-card">
+            <h3 class="product-title">定制类产品</h3>
+            <div class="product-item" id="product6">
+                <div class="product-img">
+                    <img src="https://picsum.photos/seed/product6/600/400" alt="IP主题研学手册">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">IP主题研学手册（定制版）</div>
+                    <div class="product-tag">学校定制</div>
+                    <div class="product-tag">研学配套</div>
+                    <div class="product-desc">可根据学校需求定制封面、内容模块，包含IP故事、研学任务、打卡印章、知识问答，适配不同年龄段学生。</div>
+                    <div class="product-price">定制价：8-15元/本（按数量阶梯定价）</div>
+                    <button class="book-btn" onclick="openBookModal('IP主题研学手册（定制版）')">定制预订</button>
+                </div>
+            </div>
+            <div class="product-item" id="product7">
+                <div class="product-img">
+                    <img src="https://picsum.photos/seed/product7/600/400" alt="企业IP联名礼盒">
+                </div>
+                <div class="product-info">
+                    <div class="product-name">企业IP联名礼盒（定制版）</div>
+                    <div class="product-tag">企业定制</div>
+                    <div class="product-tag">高端礼品</div>
+                    <div class="product-desc">整合巴蜀IP文创、本地非遗产品（蜀绣、竹编），定制企业LOGO与文化主题，适配商务馈赠、客户答谢。</div>
+                    <div class="product-price">定制价：398-1298元/套（按配置定价）</div>
+                    <button class="book-btn" onclick="openBookModal('企业IP联名礼盒（定制版）')">定制预订</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 购买弹窗 -->
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('buyModal')">&times;</span>
+            <h3 class="modal-title">立即购买</h3>
+            <form id="buyForm">
+                <div class="form-group">
+                    <label class="form-label">产品名称</label>
+                    <input type="text" class="form-control" id="buyProductName" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">单价（元）</label>
+                    <input type="number" class="form-control" id="buyPrice" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">购买数量</label>
+                    <input type="number" class="form-control" id="buyCount" value="1" min="1" onchange="calculateTotal()">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">总价（元）</label>
+                    <input type="text" class="form-control" id="buyTotal" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">收货人姓名</label>
+                    <input type="text" class="form-control" id="buyName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">联系电话</label>
+                    <input type="tel" class="form-control" id="buyPhone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">收货地址</label>
+                    <textarea class="form-control" id="buyAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">支付方式</label>
+                    <select class="form-control" id="buyPayType" required>
+                        <option value="">请选择支付方式</option>
+                        <option value="微信支付">微信支付</option>
+                        <option value="支付宝">支付宝</option>
+                        <option value="货到付款">货到付款（仅支持同城）</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">提交订单</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 预订弹窗 -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('bookModal')">&times;</span>
+            <h3 class="modal-title">产品预订/定制</h3>
+            <form id="bookForm">
+                <div class="form-group">
+                    <label class="form-label">产品名称</label>
+                    <input type="text" class="form-control" id="bookProductName" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">预订数量/定制需求</label>
+                    <textarea class="form-control" id="bookDemand" rows="3" required placeholder="例如：预订50套研学手册，需定制学校LOGO；定制100套企业礼盒，包含蜀绣元素..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">联系人姓名</label>
+                    <input type="text" class="form-control" id="bookName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">联系电话</label>
+                    <input type="tel" class="form-control" id="bookPhone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">单位/公司名称（选填）</label>
+                    <input type="text" class="form-control" id="bookCompany">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">期望交付时间</label>
+                    <input type="date" class="form-control" id="bookDeliveryTime" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">备注信息（选填）</label>
+                    <textarea class="form-control" id="bookRemark" rows="2"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">提交预订申请</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 打开购买弹窗
+        function openBuyModal(productName, price) {
+            document.getElementById('buyProductName').value = productName;
+            document.getElementById('buyPrice').value = price;
+            document.getElementById('buyCount').value = 1;
+            calculateTotal();
+            document.getElementById('buyModal').style.display = 'flex';
+        }
+
+        // 打开预订弹窗
+        function openBookModal(productName) {
+            document.getElementById('bookProductName').value = productName;
+            document.getElementById('bookModal').style.display = 'flex';
+        }
+
+        // 关闭弹窗
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.getElementById(modalId === 'buyModal' ? 'buyForm' : 'bookForm').reset();
+        }
+
+        // 计算总价
+        function calculateTotal() {
+            const price = parseFloat(document.getElementById('buyPrice').value);
+            const count = parseInt(document.getElementById('buyCount').value);
+            const total = price * count;
+            document.getElementById('buyTotal').value = total.toFixed(2);
+        }
+
+        // 购买表单提交
+        document.getElementById('buyForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('订单提交成功！我们将尽快与你联系确认订单，并安排发货~');
+            closeModal('buyModal');
+        });
+
+        // 预订表单提交
+        document.getElementById('bookForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('预订申请提交成功！我们将在1个工作日内与你联系，确认定制细节与报价~');
+            closeModal('bookModal');
+        });
+
+        // 点击弹窗外部关闭
+        window.addEventListener('click', function (e) {
+            const buyModal = document.getElementById('buyModal');
+            const bookModal = document.getElementById('bookModal');
+            if (e.target === buyModal) {
+                closeModal('buyModal');
+            }
+            if (e.target === bookModal) {
+                closeModal('bookModal');
+            }
+        });
+    </script>
+</body>
+</html>

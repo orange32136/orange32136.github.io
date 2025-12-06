@@ -1,0 +1,31 @@
+﻿/* 搜索区域整体样式（新增flex布局） */
+.search-container {
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+    display: flex; /* 让子元素（输入框+按钮）横向排列 */
+    align-items: center; /* 垂直居中 */
+}
+/* 搜索框样式（调整宽度，去掉原有的border-radius右侧圆角） */
+#search-input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 2px solid #d4b16a;
+    border-radius: 25px 0 0 25px; /* 只保留左侧圆角 */
+    outline: none;
+    font-size: 16px;
+}
+/* 搜索按钮样式（保持原样式，和输入框衔接） */
+#search-btn {
+    padding: 15px 25px;
+    border: none;
+    background-color: #a05a2c;
+    color: white;
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    font-size: 15px;
+    margin-left: -2px;
+    white-space: nowrap; /* 让文字不换行 */
+    min-width: 60px; /* 给按钮一个最小宽度，保证文字能横排显示 */
+}

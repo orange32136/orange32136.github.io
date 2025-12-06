@@ -1,0 +1,42 @@
+[
+    {
+        "name": "严君平",
+        "lifespan": "前86年－前10年",
+        "ipPosition": "西汉道家学者、巴蜀道家文化核心IP",
+        "achievement": "著《老子指归》，奠定巴蜀道家文化基础",
+        "site": "成都君平街、严君平故居、青城山",
+        "img": "yanjunping.jpg",
+        "tag1": "道家文化",
+        "tag2": "西汉名人"
+    },
+    {
+        "name": "落下闳",
+        "lifespan": "前156年－前87年",
+        "ipPosition": "西汉天文学家、春节文化IP",
+        "achievement": "创制《太初历》，确定正月为岁首",
+        "site": "阆中落下闳纪念馆、春节文化主题公园",
+        "img": "luoxiahong.jpg",
+        "tag1": "天文文化",
+        "tag2": "春节老人"
+    },
+    {
+        "name": "李冰",
+        "lifespan": "战国时期",
+        "ipPosition": "水利工程专家、都江堰文化核心IP",
+        "achievement": "主持修建都江堰水利工程",
+        "site": "都江堰、二王庙",
+        "img": "libing.jpg",
+        "tag1": "水利文化",
+        "tag2": "战国名人"
+    },
+    {
+        "name": "王建",
+        "lifespan": "847年－918年",
+        "ipPosition": "五代前蜀开国皇帝、永陵文化IP",
+        "achievement": "建立前蜀政权，永陵为唯一地上皇陵",
+        "site": "成都永陵（王建墓）",
+        "img": "wangjian.jpg",
+        "tag1": "五代文化",
+        "tag2": "皇陵IP"
+    }
+]
