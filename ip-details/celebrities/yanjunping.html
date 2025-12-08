@@ -20,23 +20,59 @@
             padding: 8px 15px;
             border-radius: 5px;
             text-decoration: none;
+            z-index: 100;
+        }
+
+            .back-home:hover {
+                background: #8b4513;
+                color: white;
+            }
+
+       
+
+            .page-search input {
+                padding: 8px 12px;
+                border: 1px solid #cd853f;
+                border-radius: 5px;
+                width: 200px;
+            }
+
+            .page-search button {
+                background: #cd853f;
+                color: white;
+                border: none;
+                padding: 8px 15px;
+                border-radius: 5px;
+                cursor: pointer;
+            }
+
+                .page-search button:hover {
+                    background: #a0522d;
+                }
+
+        .search-result-highlight {
+            background-color: #fff3cd;
+            padding: 2px 4px;
+            border-radius: 3px;
         }
 
         .detail-container {
             width: 90%;
-            max-width: 900px;
+            max-width: 1000px;
             margin: 50px auto;
             background: white;
             padding: 30px;
             border-radius: 10px;
             border: 2px solid #cd853f;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
 
         .detail-title {
             color: #a0522d;
             border-bottom: 3px solid #cd853f;
             padding-bottom: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            font-weight: bold;
         }
 
         .detail-img {
@@ -44,29 +80,196 @@
             max-height: 500px;
             object-fit: cover;
             border-radius: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            border: 1px solid #e0c890;
         }
+
+        .content-section {
+            margin-bottom: 30px;
+        }
+
+        .content-subtitle {
+            color: #8b4513;
+            border-left: 4px solid #cd853f;
+            padding-left: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .content-list {
+            padding-left: 20px;
+        }
+
+            .content-list li {
+                margin-bottom: 8px;
+                line-height: 1.6;
+            }
+
+        .quote-box {
+            background-color: #f9f6f0;
+            border-left: 3px solid #cd853f;
+            padding: 12px 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+            font-style: italic;
+            color: #5d4037;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .reference-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+
+            .reference-table th, .reference-table td {
+                border: 1px solid #e0c890;
+                padding: 10px;
+                text-align: left;
+            }
+
+            .reference-table th {
+                background-color: #f0e6d2;
+                color: #a0522d;
+                font-weight: bold;
+            }
     </style>
 </head>
 <body>
     <a href="../../index.html" class="back-home">← 返回首页</a>
+
+   
+
     <div class="detail-container">
-        <h2 class="detail-title">严君平 - 巴蜀道家文化宗师</h2>
-        <img src="https://picsum.photos/seed/yanjunping/1200/600" class="detail-img" alt="严君平">
-        <div class="detail-content">
-            <h4>人物简介</h4>
-            <p>严君平（前86年－前10年），本名庄遵，字君平，蜀郡成都人，西汉时期道家学者、思想家。他一生隐居不仕，以卜筮为业，每日仅赚够基本生活费用便收摊闭门研读《老子》，其思想融合了道家核心理论与巴蜀本土文化，是巴蜀道家文化的核心奠基人。</p>
+        <h2 class="detail-title">严君平 - 巴蜀道家文化宗师与民间教育先驱</h2>
+        <img src="../../images/yanjunping-sanshitu.png" class="detail-img" alt="严君平画像（模拟巴蜀风格）">
 
-            <h4 class="mt-4">核心成就</h4>
-            <ul>
-                <li>著作《老子指归》，是中国早期道家思想的重要经典注释</li>
-                <li>提出“重道贵德、顺应自然”的核心思想，成为巴蜀地域文化的重要内核</li>
-                <li>培养了扬雄等著名学者，形成独具特色的巴蜀道家学术流派</li>
-            </ul>
+        <div class="detail-content" id="contentWrapper">
+            <!-- 人物基础信息 -->
+            <div class="content-section">
+                <h4 class="content-subtitle">人物简介</h4>
+                <p>严君平（约前86年－公元10年），本名庄遵，字君平，因避汉明帝刘庄讳改姓严，蜀郡成都人（祖籍今四川彭州，一说临邛、绵竹），西汉晚期道家学者、思想家、易学家，被誉为“蜀之八仙”之一。其一生以“沉冥自守”为志，隐居不仕却心怀教化，以卜筮为业隐于成都市井，以《老子》《庄子》为核心构建思想体系，同时开创巴蜀民间私学传统，是巴蜀文化“重道崇文”精神的重要奠基人。</p>
+                <p>据《汉书·王贡两龚鲍传》《华阳国志》记载，严君平博览群书，尤精《老子》与《周易》，晚年归隐郫县平乐山（今成都郫都区），设“横山读书台”授徒讲学，得意弟子扬雄曾随其求学八年，其思想对魏晋玄学“贵无”“自然为本”理论及后世巴蜀道学发展影响深远。</p>
+            </div>
 
-            <h4 class="mt-4">文化地标关联</h4>
-            <p>成都君平街、严君平故居（郫都）、青城山</p>
+            <!-- 核心思想与著作 -->
+            <div class="content-section">
+                <h4 class="content-subtitle">核心思想与著作</h4>
+                <h5 class="text-secondary mb-2">1. 思想内核</h5>
+                <ul class="content-list">
+                    <li><strong>道家思想重构</strong>：以“虚玄自然”为宗，主张“道生万物而不有，德养万物而不恃”，将老子“无为”思想与巴蜀本土“顺应自然、兼容并蓄”的文化特质结合，提出“道德虚无，故能禀授；天地清静，故能变化”（《老子指归》），强调天地、阴阳、人事的辩证统一。</li>
+                    <li><strong>教化伦理融合</strong>：虽以卜筮为业，却“假蓍龟以教”——与人子卜则教孝，与人弟卜则教悌，与人臣卜则教忠（《华阳国志》），将道家自然观与儒家伦理结合，形成“以道统德、以德化人”的独特教化路径。</li>
+                    <li><strong>隐逸与入世平衡</strong>：提出“益我货者损我神，生我名者杀我身”（《高士传》），主张“知足常足”，却不消极避世，通过卜筮、讲学实现“处卑行高”的入世理想，开创巴蜀“耕读传家”的民间教育传统。</li>
+                </ul>
+
+                <h5 class="text-secondary mb-2 mt-4">2. 代表著作</h5>
+                <ul class="content-list">
+                    <li><strong>《老子指归》（又称《道德真经指归》）</strong>：现存7卷（原14卷），是中国早期《老子》注释的经典著作。书中以“阐发玄旨”为核心，对《老子》思想进行系统阐释，提出“可道之道，道德彰而非自然；可名之名，功名显而非素真”，开汉代道家“重玄”思想之先河，为王弼、成玄英等后世道家学者所推崇。</li>
+                    <li><strong>争议著作《周易骨髓》</strong>：据四川绵竹严仙观相关记载，传为严君平所著，但此书未见于《汉书·艺文志》，且历代文献无引用，学界多认为其真伪待考，可能为后世附会。</li>
+                </ul>
+                <div class="quote-box">
+                    晋代杜光庭在《道德真经广圣义》中评价：“蜀严君平《指归》十四卷，恢廓浩瀚，为时所称，其大旨以玄虚恢廓、冲寂希微为宗，实开魏晋‘三玄’论学之先河。”
+                </div>
+            </div>
+
+            <!-- 生平事迹与文化影响 -->
+            <div class="content-section">
+                <h4 class="content-subtitle">生平事迹与文化影响</h4>
+                <h5 class="text-secondary mb-2">1. 关键生平节点</h5>
+                <div class="table-container">
+                    <table class="reference-table">
+                        <thead>
+                            <tr>
+                                <th>时期</th>
+                                <th>核心事迹</th>
+                                <th>文献依据</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>西汉成帝时期（约前32-前7年）</td>
+                                <td>隐于成都市井，以卜筮为业，日阅数人得百钱即闭肆，下帘讲授《老子》</td>
+                                <td>《汉书·王贡两龚鲍传》《高士传》</td>
+                            </tr>
+                            <tr>
+                                <td>晚年（约前7-公元10年）</td>
+                                <td>归隐郫县平乐山，建“横山读书台”授徒，扬雄前往求学，历时八年</td>
+                                <td>《华阳国志·蜀志》《扬雄别传》</td>
+                            </tr>
+                            <tr>
+                                <td>新莽时期（公元9-10年）</td>
+                                <td>预言“王莽服诛，光武中兴”，卒于家中，寿九十余岁</td>
+                                <td>《资州直隶州志》《崇宁县志》</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h5 class="text-secondary mb-2 mt-4">2. 文化影响</h5>
+                <ul class="content-list">
+                    <li><strong>学术传承</strong>：其思想经扬雄继承发展，融入《太玄》《法言》；魏晋时期王弼注《老子》多引《老子指归》义理，成为“贵无论”重要思想来源；唐代道宣、杜光庭等将其与河上公并列为“明理国之道”的道家代表。</li>
+                    <li><strong>教育开创</strong>：打破文翁石室“官学垄断”格局，开创巴蜀民间私学，主张“学习与劳动实践结合”，其“耕读”思想成为后世巴蜀私塾核心宗旨，比孔子私学更强调“务实致用，不谋仕途”。</li>
+                    <li><strong>地域文化符号</strong>：成都君平街（原支矶石街）、郫都区平乐山读书台、绵竹严仙观、邛崃严君平宅等均为其文化遗迹；唐代岑参、李白、杜甫，宋代苏轼、真德秀等文人多有诗文咏怀，将其视为“隐逸高德”的象征。</li>
+                </ul>
+            </div>
+
+            <!-- 文化地标关联 -->
+            <div class="content-section">
+                <h4 class="content-subtitle">巴蜀文化地标关联</h4>
+                <ul class="content-list">
+                    <li><strong>成都君平街（含支矶石）</strong>：位于成都宽窄巷子旁，传为严君平卜筮教化之地，古称“君平街”，清代因八旗少城建设改为“君平胡同”，民国后更名“支矶石街”，街内“支矶石”传为“张骞乘槎至天河得石，问于君平”的传说遗迹（《博物志》《蜀中广记》）。</li>
+                    <li><strong>郫县横山读书台（今郫都区友爱镇）</strong>：严君平晚年授徒讲学之地，扬雄曾在此求学八年，现存“子云村”（因扬雄字子云得名），为巴蜀“耕读文化”发源地之一。</li>
+                    <li><strong>绵竹严仙观</strong>：传为严君平之父严子晞创建，君平曾在此隐居修道，观内有“通仙井”“支矶石”等遗迹，宋代杨师鲁《严仙观记》称其“君平生于观侧”，为川西重要道教文化遗址。</li>
+                    <li><strong>临邛严君平宅（今邛崃市）</strong>：据《大明一统志》《邛州志》记载，为严君平早年居住地，宅旁有卜肆遗址，与司马相如、王褒等巴蜀文人故居并称“临邛三贤故里”。</li>
+                </ul>
+            </div>
+
+            <!-- 历代评价 -->
+            <div class="content-section">
+                <h4 class="content-subtitle">历代评价摘要</h4>
+                <div class="quote-box">
+                    “蜀严沉冥，不作苟见，不治苟得，久幽而不改其操。”——扬雄《法言》（西汉）
+                </div>
+                <div class="quote-box">
+                    “君平卜筮于成都，以卜筮贱业而惠众，日得百钱即闭肆授《老子》，博览无所不通，依老、庄之旨著书十余万言，蜀人爱敬，至今称焉。”——皇甫谧《高士传》（西晋）
+                </div>
+                <div class="quote-box">
+                    “严君平之卜肆，戴安道之贫家，月犯少微，吊吴中之隐士；星干织女，问蜀郡之君平。”——卢照邻《幽忧子集》（唐代）
+                </div>
+                <div class="quote-box">
+                    “卖卜有深意，何心避市喧？若逢人子问，依孝与之言。”——林同《贤者之孝二百四十首·严君平》（宋代）
+                </div>
+            </div>
         </div>
+    </div>
+
+    <!-- 严君平PDF资料嵌入区 -->
+    <div class="content-section" style="margin-top: 50px;">
+        <h4 class="content-subtitle">严君平相关PDF资料（直接浏览/下载）</h4>
+        <div class="alert alert-info" role="alert">
+            提示：如果PDF无法显示，点击下方“下载PDF”按钮保存后查看
+        </div>
+
+        <!-- PDF在线预览（核心嵌入代码） -->
+        <div style="width: 100%; height: 800px; border: 1px solid #cd853f; border-radius: 8px; overflow: hidden; margin: 20px 0;">
+            <embed src="yanjunping.pdf"
+                   type="application/pdf"
+                   width="100%"
+                   height="100%"
+                   style="object-fit: fill;">
+        </div>
+
+        <!-- PDF下载按钮（备用） -->
+        <a href="yanjunping.pdf"
+           download="严君平资料.pdf"
+           class="btn btn-warning"
+           style="padding: 10px 20px; font-size: 16px;">
+            📥 下载PDF文件
+        </a>
     </div>
 </body>
 </html>

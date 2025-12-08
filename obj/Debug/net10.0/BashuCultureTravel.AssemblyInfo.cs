@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BashuCultureTravel")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+95de98313e10e00dcef2a92ff95c437fe03bc8b6")]
 [assembly: System.Reflection.AssemblyProductAttribute("BashuCultureTravel")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BashuCultureTravel")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

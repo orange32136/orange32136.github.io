@@ -3,64 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>巴蜀IP分类汇总 - 巴蜀文化IP矩阵</title>
+    <title>巴蜀IP分类汇总 - 分板块独立滚动</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             background-color: #f8f5f0;
             font-family: "SimHei", "黑体", sans-serif;
+            padding: 20px;
+            padding-top: 100px; /* 给顶部固定导航留空间 */
+        }
+
+        /* 顶部返回+标题 固定 */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #a0522d;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         }
 
         .back-home {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            background: #a0522d;
             color: white;
-            padding: 8px 15px;
-            border-radius: 5px;
             text-decoration: none;
-            z-index: 999;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .header {
-            background-color: rgba(205, 133, 63, 0.8);
-            color: white;
-            padding: 20px 0;
+        .top-title {
+            font-size: 1.2rem;
+            font-weight: bold;
             text-align: center;
-            margin-bottom: 30px;
+            flex: 1;
+            margin: 0;
         }
 
-        .ip-category {
+        /* 核心：每个板块独立固定高度+内部滚动 */
+        .section-wrapper {
             width: 90%;
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto 40px;
             background: white;
-            padding: 25px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 2px solid #cd853f;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
         }
 
-        .category-title {
+        .section-header {
+            padding: 15px 20px;
+            background: #f9f6f1;
+            border-bottom: 2px solid #cd853f;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .section-title {
             color: #a0522d;
-            border-bottom: 3px solid #cd853f;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 0;
         }
 
+        .section-content {
+            height: 450px; /* 每个板块固定高度（可自定义） */
+            overflow-y: auto; /* 内部垂直滚动 */
+            overflow-x: hidden; /* 禁止水平滚动 */
+            padding: 20px;
+        }
+
+            /* 滚动条美化 */
+            .section-content::-webkit-scrollbar {
+                width: 10px;
+            }
+
+            .section-content::-webkit-scrollbar-track {
+                background: #f1e9d8;
+                border-radius: 5px;
+            }
+
+            .section-content::-webkit-scrollbar-thumb {
+                background: #cd853f;
+                border-radius: 5px;
+                transition: background 0.3s;
+            }
+
+                .section-content::-webkit-scrollbar-thumb:hover {
+                    background: #a0522d;
+                }
+
+        /* 地区小标题 */
+        .area-subtitle {
+            color: #8b4513;
+            font-size: 1.1rem;
+            margin: 20px 0 10px;
+            padding-left: 10px;
+            border-left: 3px solid #cd853f;
+        }
+
+        /* IP卡片样式 */
         .ip-item {
             display: flex;
             align-items: center;
-            padding: 15px;
+            padding: 18px;
             background: #f9f6f1;
-            border-radius: 8px;
-            margin: 10px 0;
-            transition: transform 0.3s;
+            border-radius: 10px;
+            margin: 12px 0;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
         }
 
             .ip-item:hover {
-                transform: translateY(-3px);
-                box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+                border-color: #cd853f;
             }
 
         .ip-img {
@@ -69,6 +137,7 @@
             object-fit: cover;
             border-radius: 8px;
             margin-right: 20px;
+            border: 1px solid #e0c890;
         }
 
         .ip-info {
@@ -79,115 +148,1163 @@
             font-size: 1.2rem;
             color: #a0522d;
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
+        }
+
+        .ip-desc {
+            color: #333;
+            line-height: 1.6;
+            font-size: 0.95rem;
         }
 
         .ip-link {
             color: #cd853f;
             text-decoration: none;
-            padding: 5px 10px;
+            padding: 6px 12px;
             border: 1px solid #cd853f;
-            border-radius: 5px;
+            border-radius: 6px;
             display: inline-block;
-            margin-top: 5px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
         }
 
             .ip-link:hover {
                 background-color: #cd853f;
                 color: white;
+                transform: scale(1.02);
             }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 80px;
+                padding: 10px;
+            }
+
+            .top-nav {
+                padding: 10px 15px;
+            }
+
+            .top-title {
+                font-size: 1rem;
+            }
+
+            .section-wrapper {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .section-content {
+                height: 300px; /* 移动端板块高度减小 */
+                padding: 15px;
+            }
+
+            .ip-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 15px;
+            }
+
+            .ip-img {
+                margin-right: 0;
+                margin-bottom: 12px;
+                width: 80px;
+                height: 80px;
+            }
+
+            .ip-link {
+                width: 100%;
+                margin-top: 12px;
+            }
+
+            .area-subtitle {
+                font-size: 1rem;
+                margin: 15px 0 8px;
+            }
+        }
+
+        /* 平板适配 */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .section-content {
+                height: 400px;
+            }
+        }
     </style>
 </head>
 <body>
-    <a href="../index.html" class="back-home">← 返回首页</a>
-    <div class="header">
-        <h1>巴蜀文化IP分类汇总</h1>
-        <p>系统梳理巴蜀历史名人、文化地标、文旅线路核心IP</p>
+    <!-- 顶部固定导航 -->
+    <div class="top-nav">
+        <a href="../index.html" class="back-home">← 返回首页</a>
+        <h2 class="top-title">巴蜀文化IP分类汇总</h2>
+        <span style="width: 80px;"></span> <!-- 占位，保持标题居中 -->
     </div>
 
-    <!-- 历史名人IP -->
-    <div class="ip-category">
-        <h2 class="category-title">历史名人IP</h2>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/yanjunping/200/200" class="ip-img" alt="严君平">
-            <div class="ip-info">
-                <div class="ip-name">严君平</div>
-                <div class="ip-desc">西汉道家学者、思想家，巴蜀道家文化核心代表</div>
-                <a href="../ip-details/celebrities/yanjunping.html" class="ip-link">查看详情</a>
-            </div>
+    <!-- 第一板块：历史名人IP（独立滚动） -->
+    <div class="section-wrapper">
+        <div class="section-header">
+            <h2 class="section-title">历史名人IP（按地区分类）</h2>
         </div>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/luoxiahong/200/200" class="ip-img" alt="落下闳">
-            <div class="ip-info">
-                <div class="ip-name">落下闳</div>
-                <div class="ip-desc">西汉天文学家，创制《太初历》，被尊为春节老人</div>
-                <a href="../ip-details/celebrities/luoxiahong.html" class="ip-link">查看详情</a>
+        <div class="section-content">
+            <!-- 1. 凉山彝族自治州 -->
+            <h3 class="area-subtitle">凉山彝族自治州</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/shexiangfuren/200/200" class="ip-img" alt="奢香夫人">
+                <div class="ip-info">
+                    <div class="ip-name">奢香夫人 | 官宦·政治家</div>
+                    <div class="ip-desc">明代彝族杰出女政治家，摄理贵州宣慰使，开辟“龙场九驿”，维护西南统一与民族团结</div>
+                    <a href="../ip-details/celebrities/shexiangfuren.html" class="ip-link">查看详情</a>
+                </div>
             </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/lingchengen/200/200" class="ip-img" alt="岭承恩">
+                <div class="ip-info">
+                    <div class="ip-name">岭承恩 | 官宦·土司</div>
+                    <div class="ip-desc">清代彝族士官，世袭邛部宣抚司土司，同治年间因擒获太平天国翼王石达开获清廷赏赐</div>
+                    <a href="../ip-details/celebrities/lingchengen.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yangxi/200/200" class="ip-img" alt="杨羲">
+                <div class="ip-info">
+                    <div class="ip-name">杨羲 | 僧人道士·道教创始人</div>
+                    <div class="ip-desc">东晋著名道士、上清派创始人之一，传《上清大洞真经》，出生于犍为郡（今凉山雷波县一带）</div>
+                    <a href="../ip-details/celebrities/yangxi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/menghuo/200/200" class="ip-img" alt="孟获">
+                <div class="ip-info">
+                    <div class="ip-name">孟获 | 官宦·部族首领</div>
+                    <div class="ip-desc">三国时期蜀汉南中彝族首领，诸葛亮南征时“七擒七纵”，后归顺蜀汉，官至御史中丞</div>
+                    <a href="../ip-details/celebrities/menghuo.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 2. 雅安市 -->
+            <h3 class="area-subtitle">雅安市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/gaoyi/200/200" class="ip-img" alt="高颐">
+                <div class="ip-info">
+                    <div class="ip-name">高颐 | 官宦·东汉官员</div>
+                    <div class="ip-desc">东汉末年官员，墓前“高颐阙”为中国现存最完整、雕刻最精美的汉代石阙之一，国宝级文物</div>
+                    <a href="../ip-details/celebrities/gaoyi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/huangyunhu/200/200" class="ip-img" alt="黄云鹄">
+                <div class="ip-info">
+                    <div class="ip-name">黄云鹄 | 官宦·学者</div>
+                    <div class="ip-desc">清代官员、学者，官至四川盐茶道，为官清廉，善书法诗文，近代国学大师黄侃之父</div>
+                    <a href="../ip-details/celebrities/huangyunhu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/caoguangshi/200/200" class="ip-img" alt="曹光实">
+                <div class="ip-info">
+                    <div class="ip-name">曹光实 | 武将·北宋将领</div>
+                    <div class="ip-desc">北宋初年著名将领，曾任雅州知州，平定川蜀、对抗西夏，以勇猛著称</div>
+                    <a href="../ip-details/celebrities/caoguangshi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/weiji/200/200" class="ip-img" alt="卫继">
+                <div class="ip-info">
+                    <div class="ip-name">卫继 | 官宦·蜀汉官员</div>
+                    <div class="ip-desc">三国时期蜀汉官员，官至奉车都尉、大尚书，《三国志·杨戏传》载其为“严道人”（今雅安荥经县），以精明干练著称</div>
+                    <a href="../ip-details/celebrities/weiji.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangtingjian/200/200" class="ip-img" alt="张庭坚">
+                <div class="ip-info">
+                    <div class="ip-name">张庭坚 | 官宦·北宋谏官</div>
+                    <div class="ip-desc">北宋官员、谏官，以直谏闻名，被宋徽宗列入“元祐党籍碑”，《宋史》有传，为邛州（今雅安属地）人</div>
+                    <a href="../ip-details/celebrities/zhangtingjian.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wubaihe/200/200" class="ip-img" alt="吴伯朅">
+                <div class="ip-info">
+                    <div class="ip-name">吴伯朅（吴之英）| 文士·经学家</div>
+                    <div class="ip-desc">清代经学家、书法家，精三礼，善骈文，四川名山县人，受业于成都尊经书院</div>
+                    <a href="../ip-details/celebrities/wubaihe.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 3. 宜宾市 -->
+            <h3 class="area-subtitle">宜宾市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/baobichen/200/200" class="ip-img" alt="包弼臣">
+                <div class="ip-info">
+                    <div class="ip-name">包弼臣 | 文士·书法家</div>
+                    <div class="ip-desc">清代著名书法家，书风融魏碑与颜体，独创“包体”，在川渝地区影响深远</div>
+                    <a href="../ip-details/celebrities/baobichen.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/xuehuan/200/200" class="ip-img" alt="薛焕">
+                <div class="ip-info">
+                    <div class="ip-name">薛焕 | 官宦·洋务官员</div>
+                    <div class="ip-desc">清代晚期重臣，官至工部右侍郎、总理各国事务衙门大臣，洋务运动早期参与者</div>
+                    <a href="../ip-details/celebrities/xuehuan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhouhongmo/200/200" class="ip-img" alt="周洪谟">
+                <div class="ip-info">
+                    <div class="ip-name">周洪谟 | 官宦·学者</div>
+                    <div class="ip-desc">明代中期官员、学者，官至礼部尚书，学识渊博，参与编纂《大明一统志》，通天文、地理、礼制</div>
+                    <a href="../ip-details/celebrities/zhouhongmo.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/fanyihang/200/200" class="ip-img" alt="樊一蘅">
+                <div class="ip-info">
+                    <div class="ip-name">樊一蘅 | 武将·南明将领</div>
+                    <div class="ip-desc">明末清初将领，南明政权中官至兵部尚书、太子太傅，在四川组织抗清，曾收复大部分川地</div>
+                    <a href="../ip-details/celebrities/fanyihang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yinshen/200/200" class="ip-img" alt="尹伸">
+                <div class="ip-info">
+                    <div class="ip-name">尹伸 | 官宦·明代官员</div>
+                    <div class="ip-desc">明代官员，官至河南布政使，为官廉洁刚直，善诗文书法，后因抵抗张献忠起义军被杀</div>
+                    <a href="../ip-details/celebrities/yinshen.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/liyongtong/200/200" class="ip-img" alt="李永通">
+                <div class="ip-info">
+                    <div class="ip-name">李永通 | 官宦·明代贤吏</div>
+                    <div class="ip-desc">字贯道，四川长宁人，明天顺四年进士第二人，官至云南按察司佥事，为官公正，有政声，曾任会试同考官</div>
+                    <a href="../ip-details/celebrities/liyongtong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/chenggongxu/200/200" class="ip-img" alt="程公许">
+                <div class="ip-info">
+                    <div class="ip-name">程公许 | 文士·宋代词人</div>
+                    <div class="ip-desc">字季与，叙州宣化（今宜宾）人，南宋词人、官员，著《沧州尘缶编》，《全宋词》录其词3首</div>
+                    <a href="../ip-details/celebrities/chenggongxu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 4. 南充市 -->
+            <h3 class="area-subtitle">南充市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/chenshou/200/200" class="ip-img" alt="陈寿">
+                <div class="ip-info">
+                    <div class="ip-name">陈寿 | 学者·史学家</div>
+                    <div class="ip-desc">西晋著名史学家，著《三国志》（前四史之一），故居及读书处位于南充西山万卷楼</div>
+                    <a href="../ip-details/celebrities/chenshou.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/jixin/200/200" class="ip-img" alt="纪信">
+                <div class="ip-info">
+                    <div class="ip-name">纪信 | 武将·西汉将领</div>
+                    <div class="ip-desc">西汉将领，荥阳之战中假扮刘邦助其逃脱，被项羽烧死，被誉为“开汉功臣”</div>
+                    <a href="../ip-details/celebrities/jixin.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yousi/200/200" class="ip-img" alt="游似">
+                <div class="ip-info">
+                    <div class="ip-name">游似 | 官宦·南宋丞相</div>
+                    <div class="ip-desc">南宋丞相，嘉定年间进士，官至右丞相兼枢密使，南宋中后期重要政治人物</div>
+                    <a href="../ip-details/celebrities/yousi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/simaxiangru/200/200" class="ip-img" alt="司马相如">
+                <div class="ip-info">
+                    <div class="ip-name">司马相如 | 文士·辞赋家（南充/绵阳）</div>
+                    <div class="ip-desc">西汉大辞赋家，籍贯“巴郡安汉”（今南充蓬安），又传为绵阳三台人，代表作《子虚赋》《上林赋》</div>
+                    <a href="../ip-details/celebrities/simaxiangru.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/qiaozhou/200/200" class="ip-img" alt="谯周">
+                <div class="ip-info">
+                    <div class="ip-name">谯周 | 学者·史学家</div>
+                    <div class="ip-desc">字允南，巴西郡西充国（今阆中西南）人，魏晋之际史学家、天文学家、儒学学者，官至光禄大夫</div>
+                    <a href="../ip-details/celebrities/qiaozhou.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/hanshiying/200/200" class="ip-img" alt="韩士英">
+                <div class="ip-info">
+                    <div class="ip-name">韩士英 | 官宦·明代尚书</div>
+                    <div class="ip-desc">明代南充县人，正德九年进士，官至南京兵部尚书，加太子少保、资政大夫，领上卿上柱国衔</div>
+                    <a href="../ip-details/celebrities/hanshiying.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangxian/200/200" class="ip-img" alt="张宪">
+                <div class="ip-info">
+                    <div class="ip-name">张宪 | 武将·抗金名将</div>
+                    <div class="ip-desc">蜀阆州（今阆中）人，岳飞心腹将领，官至观察使、鄂州御前诸军副都统制，参与岳飞北伐</div>
+                    <a href="../ip-details/celebrities/zhangxian.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 5. 泸州市 -->
+            <h3 class="area-subtitle">泸州市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/xianwang/200/200" class="ip-img" alt="先汪">
+                <div class="ip-info">
+                    <div class="ip-name">先汪 | 其他·唐代神童</div>
+                    <div class="ip-desc">唐代泸州籍神童，九岁应举及第，被誉为“唐代神童”，宋代《太平广记》有载</div>
+                    <a href="../ip-details/celebrities/xianwang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zengyu/200/200" class="ip-img" alt="曾玙">
+                <div class="ip-info">
+                    <div class="ip-name">曾玙 | 官宦·明代知府</div>
+                    <div class="ip-desc">字东玉，四川合江人，正德三年进士，官至建昌府知府，博通群籍，善书法古文</div>
+                    <a href="../ip-details/celebrities/zengyu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yinjifu/200/200" class="ip-img" alt="尹吉甫">
+                <div class="ip-info">
+                    <div class="ip-name">尹吉甫 | 官宦·文学家</div>
+                    <div class="ip-desc">西周政治家、军事家、文学家，《诗经》主要采集者，“中华诗祖”，故里在今泸州石洞镇</div>
+                    <a href="../ip-details/celebrities/yinjifu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/xiongwencan/200/200" class="ip-img" alt="熊文灿">
+                <div class="ip-info">
+                    <div class="ip-name">熊文灿 | 官宦·明末大臣</div>
+                    <div class="ip-desc">明代末年大臣，官至兵部尚书、总督两广军务，福建巡抚任上招抚郑芝龙，稳定东南海疆</div>
+                    <a href="../ip-details/celebrities/xiongwencan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zengyu/200/200" class="ip-img" alt="曾屿">
+                <div class="ip-info">
+                    <div class="ip-name">曾屿 | 官宦·文士</div>
+                    <div class="ip-desc">字东石，泸州合江县人，正德十二年任建昌知府，博通群籍，善书法，工古文词，有《少岷存稿》</div>
+                    <a href="../ip-details/celebrities/zengyu2.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/shexiaozhong/200/200" class="ip-img" alt="奢效忠">
+                <div class="ip-info">
+                    <div class="ip-name">奢效忠 | 官宦·土司</div>
+                    <div class="ip-desc">明末四川永宁土官（彝族），任永宁宣抚使，初与水西诸土官境域相连，世戚亲厚无争</div>
+                    <a href="../ip-details/celebrities/shexiaozhong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 6. 德阳市 -->
+            <h3 class="area-subtitle">德阳市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangzongfa/200/200" class="ip-img" alt="张宗法">
+                <div class="ip-info">
+                    <div class="ip-name">张宗法 | 学者·农学家</div>
+                    <div class="ip-desc">字师古，四川什邡人，清代农学家，隐居务农二十余年，著《三农纪》《正情说》</div>
+                    <a href="../ip-details/celebrities/zhangzongfa.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/litiaoyuan/200/200" class="ip-img" alt="李调元">
+                <div class="ip-info">
+                    <div class="ip-name">李调元 | 文士·文献学家（德阳/成都）</div>
+                    <div class="ip-desc">清代戏曲理论家、诗人，德阳罗江人，又居成都彭州，辑《函海》存巴蜀文献，“清代蜀中三才子”之一</div>
+                    <a href="../ip-details/celebrities/litiaoyuan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/qinmi/200/200" class="ip-img" alt="秦宓">
+                <div class="ip-info">
+                    <div class="ip-name">秦宓 | 官宦·学者</div>
+                    <div class="ip-desc">三国时期蜀汉官员、学者，绵竹人，以能言善辩著称，官至大司农，《三国志》有传</div>
+                    <a href="../ip-details/celebrities/qinmi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yanghui/200/200" class="ip-img" alt="杨绘">
+                <div class="ip-info">
+                    <div class="ip-name">杨绘 | 官宦·北宋官员</div>
+                    <div class="ip-desc">字元素，汉州绵竹人，官至御史中丞，谥肃轩，与张浚、宇文之邵并称“绵竹宋代三贤”</div>
+                    <a href="../ip-details/celebrities/yanghui.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/liyou/200/200" class="ip-img" alt="李尤">
+                <div class="ip-info">
+                    <div class="ip-name">李尤 | 文士·东汉文学家</div>
+                    <div class="ip-desc">东汉文学家、史学家，广汉郡（今什邡）人，汉和帝时为兰台令史，参与撰《东观汉记》，赋与班固、张衡齐名</div>
+                    <a href="../ip-details/celebrities/liyou.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangjun/200/200" class="ip-img" alt="张浚">
+                <div class="ip-info">
+                    <div class="ip-name">张浚 | 官宦·抗金宰相</div>
+                    <div class="ip-desc">南宋初年抗金派宰相，绵竹人，组织富平之战，重用岳飞、韩世忠，南宋初期政治中枢人物</div>
+                    <a href="../ip-details/celebrities/zhangjun.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangshi/200/200" class="ip-img" alt="张栻">
+                <div class="ip-info">
+                    <div class="ip-name">张栻 | 学者·理学家</div>
+                    <div class="ip-desc">字敬夫，绵竹人，南宋理学家，湖湘学派集大成者，“东南三贤”之一，主张“知行并发”</div>
+                    <a href="../ip-details/celebrities/zhangshi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 7. 内江市 -->
+            <h3 class="area-subtitle">内江市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhaoxiong/200/200" class="ip-img" alt="赵雄">
+                <div class="ip-info">
+                    <div class="ip-name">赵雄 | 官宦·南宋名相</div>
+                    <div class="ip-desc">南宋右丞相，内江资中人，力主抗金、恢复中原，刚直敢言，为南宋中后期重要政治人物</div>
+                    <a href="../ip-details/celebrities/zhaoxiong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/luochengxiang/200/200" class="ip-img" alt="骆成骧">
+                <div class="ip-info">
+                    <div class="ip-name">骆成骧 | 文士·清代状元</div>
+                    <div class="ip-desc">清光绪二十一年乙未科状元，内江资中人，清朝唯一四川籍状元，被称作“布衣状元”</div>
+                    <a href="../ip-details/celebrities/luochengxiang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhaokui/200/200" class="ip-img" alt="赵逵">
+                <div class="ip-info">
+                    <div class="ip-name">赵逵 | 官宦·南宋名臣</div>
+                    <div class="ip-desc">南宋名臣，官至中书舍人，以文学和刚直著称，宋高宗比之为“当世苏轼”</div>
+                    <a href="../ip-details/celebrities/zhaokui.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/guruxiu/200/200" class="ip-img" alt="顾汝修">
+                <div class="ip-info">
+                    <div class="ip-name">顾汝修 | 官宦·外交家</div>
+                    <div class="ip-desc">清代乾隆年间官员、外交家，官至通政使，曾出访安南（今越南），处理外交事务，不辱使命</div>
+                    <a href="../ip-details/celebrities/guruxiu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yinwuqing/200/200" class="ip-img" alt="阴武卿">
+                <div class="ip-info">
+                    <div class="ip-name">阴武卿 | 官宦·明代尚书</div>
+                    <div class="ip-desc">明代内江人，嘉靖三十五年进士，官至南京工部尚书、南京兵部尚书，卒赠太子少保</div>
+                    <a href="../ip-details/celebrities/yinwuqing.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/gaogongshao/200/200" class="ip-img" alt="高公韶">
+                <div class="ip-info">
+                    <div class="ip-name">高公韶 | 官宦·明代官员</div>
+                    <div class="ip-desc">明代内江人，嘉靖年间辞官归乡，兴教化、修族谱，家族与弟并称“五桂联芳”，著《内江志补遗》</div>
+                    <a href="../ip-details/celebrities/gaogongshao.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 8. 阿坝藏族羌族自治州 -->
+            <h3 class="area-subtitle">阿坝藏族羌族自治州</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/minshanzhaowang/200/200" class="ip-img" alt="岷山庄王">
+                <div class="ip-info">
+                    <div class="ip-name">岷山庄王（冉駹王）| 其他·部族首领</div>
+                    <div class="ip-desc">先秦羌族首领，建立冉駹国，生年不详，为川西羌族早期政权代表</div>
+                    <a href="../ip-details/celebrities/minshanzhaowang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/lideyu/200/200" class="ip-img" alt="李德裕">
+                <div class="ip-info">
+                    <div class="ip-name">李德裕 | 官宦·唐代宰相</div>
+                    <div class="ip-desc">唐代后期宰相、政治家，唐宪宗宰相李吉甫之子，太和年间任川西节度使，治理川西</div>
+                    <a href="../ip-details/celebrities/lideyu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/xiefangshu/200/200" class="ip-img" alt="谢方叔">
+                <div class="ip-info">
+                    <div class="ip-name">谢方叔 | 官宦·南宋大臣</div>
+                    <div class="ip-desc">南宋大臣，1201-1272年，著《太极图说》，言辞散见《宋史》《齐东野语》</div>
+                    <a href="../ip-details/celebrities/xiefangshu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhaketaer/200/200" class="ip-img" alt="扎克塔尔">
+                <div class="ip-info">
+                    <div class="ip-name">扎克塔尔 | 武将·清代名将</div>
+                    <div class="ip-desc">？-1812年，清乾隆至嘉庆年间名将，参与平定大小金川叛乱、廓尔喀战役，获赐“瑚尔察巴图鲁”称号</div>
+                    <a href="../ip-details/celebrities/zhaketaer.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 9. 广元市 -->
+            <h3 class="area-subtitle">广元市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/feiyi/200/200" class="ip-img" alt="费祎">
+                <div class="ip-info">
+                    <div class="ip-name">费祎 | 官宦·蜀汉大臣</div>
+                    <div class="ip-desc">三国时期蜀汉四相之一，？-253年，著《嘲吴群臣》，为官清廉，后遇刺身亡</div>
+                    <a href="../ip-details/celebrities/feiyi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/jiangwei/200/200" class="ip-img" alt="姜维">
+                <div class="ip-info">
+                    <div class="ip-name">姜维 | 武将·蜀汉名将</div>
+                    <div class="ip-desc">三国时期蜀汉名将，202-264年，著《报母书》《建议殄敌》，继承诸葛亮北伐之志</div>
+                    <a href="../ip-details/celebrities/jiangwei.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/baosanniang/200/200" class="ip-img" alt="鲍三娘">
+                <div class="ip-info">
+                    <div class="ip-name">鲍三娘 | 其他·民间传说人物</div>
+                    <div class="ip-desc">三国时期民间传说人物，夔州鲍家庄鲍凯之女，嫁关羽三子关索为妻，以勇武著称</div>
+                    <a href="../ip-details/celebrities/baosanniang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/xianyushen/200/200" class="ip-img" alt="鲜于侁">
+                <div class="ip-info">
+                    <div class="ip-name">鲜于侁 | 官宦·北宋官员</div>
+                    <div class="ip-desc">北宋官员，1018-1087年，著《诗传》《易断》，为官清正，善治地方</div>
+                    <a href="../ip-details/celebrities/xianyushen.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/huangshang/200/200" class="ip-img" alt="黄裳">
+                <div class="ip-info">
+                    <div class="ip-name">黄裳 | 官宦·制图学家</div>
+                    <div class="ip-desc">南宋官员、制图学家，1146-1194年，绘《苏州石刻天文图》《苏州石刻地理图》</div>
+                    <a href="../ip-details/celebrities/huangshang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wangguangzu/200/200" class="ip-img" alt="王光祖">
+                <div class="ip-info">
+                    <div class="ip-name">王光祖 | 武将·南宋抗金将领</div>
+                    <div class="ip-desc">南宋中期抗金武将，参与抵御金军南下，以勇武善战闻名</div>
+                    <a href="../ip-details/celebrities/wangguangzu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhaobingran/200/200" class="ip-img" alt="赵炳然">
+                <div class="ip-info">
+                    <div class="ip-name">赵炳然 | 官宦·明朝官员</div>
+                    <div class="ip-desc">明朝中期官员，1507-1569年，官至兵部尚书，治理西南有政绩</div>
+                    <a href="../ip-details/celebrities/zhaobingran.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zengfengji/200/200" class="ip-img" alt="曾逢吉">
+                <div class="ip-info">
+                    <div class="ip-name">曾逢吉 | 官宦·清朝官员</div>
+                    <div class="ip-desc">清代官员，绘制《蚕桑十二事图》，推广蚕桑技术，促进地方农业发展</div>
+                    <a href="../ip-details/celebrities/zengfengji.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 10. 乐山市 -->
+            <h3 class="area-subtitle">乐山市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/dengteng/200/200" class="ip-img" alt="邓通">
+                <div class="ip-info">
+                    <div class="ip-name">邓通 | 官宦·西汉官员</div>
+                    <div class="ip-desc">西汉官员，汉文帝赐蜀郡严道铜山，许其铸钱，“邓氏钱”流通天下</div>
+                    <a href="../ip-details/celebrities/dengteng.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/haitong/200/200" class="ip-img" alt="海通">
+                <div class="ip-info">
+                    <div class="ip-name">海通 | 僧人道士·唐代僧人</div>
+                    <div class="ip-desc">唐代开元年间嘉州凌云寺僧人，乐山大佛肇始者，为筹资金“自剜其目”，感动工匠</div>
+                    <a href="../ip-details/celebrities/haitong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wangqiyu/200/200" class="ip-img" alt="王齐愈">
+                <div class="ip-info">
+                    <div class="ip-name">王齐愈 | 文士·北宋词人</div>
+                    <div class="ip-desc">北宋词人，与苏轼共创现存最早回文词《菩萨蛮》七首，词风清新</div>
+                    <a href="../ip-details/celebrities/wangqiyu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/anpan/200/200" class="ip-img" alt="安磐">
+                <div class="ip-info">
+                    <div class="ip-name">安磐 | 官宦·明代官员</div>
+                    <div class="ip-desc">明代官员、诗人，1483-1527年，著《颐山集》《游峨诗》，以直谏闻名</div>
+                    <a href="../ip-details/celebrities/anpan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/leichang/200/200" class="ip-img" alt="雷畅">
+                <div class="ip-info">
+                    <div class="ip-name">雷畅 | 官宦·清代学士</div>
+                    <div class="ip-desc">清代内阁侍读学士，为官清廉，归乡后建“雷畅故居”，为川西民居代表</div>
+                    <a href="../ip-details/celebrities/leichang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/liba/200/200" class="ip-img" alt="李拔">
+                <div class="ip-info">
+                    <div class="ip-name">李拔 | 官宦·清代官员</div>
+                    <div class="ip-desc">清代官员，1713-1775年，著《四书旁注》《困学心传》等十余部著作，善治地方</div>
+                    <a href="../ip-details/celebrities/liba.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 11. 巴中市 -->
+            <h3 class="area-subtitle">巴中市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/tongjiangsanli/200/200" class="ip-img" alt="通江三李">
+                <div class="ip-info">
+                    <div class="ip-name">通江三李（李蕃、李钟壁、李钟峨）| 文士·文化名人</div>
+                    <div class="ip-desc">清初文化名人，父子三人同朝为官，著述颇丰，合著《雪鸿堂文集》收录入《四库全书》</div>
+                    <a href="../ip-details/celebrities/tongjiangsanli.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 12. 眉山市 -->
+            <h3 class="area-subtitle">眉山市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/limi/200/200" class="ip-img" alt="李密">
+                <div class="ip-info">
+                    <div class="ip-name">李密 | 文士·西晋文学家</div>
+                    <div class="ip-desc">西晋文学家，224-287年，代表作《陈情表》，以孝闻名，辞赋情感真挚</div>
+                    <a href="../ip-details/celebrities/limi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yangyifang/200/200" class="ip-img" alt="杨义方">
+                <div class="ip-info">
+                    <div class="ip-name">杨义方 | 官宦·五代诗人</div>
+                    <div class="ip-desc">五代十国时期官员、诗人，诗作收录于《全唐诗》及外编，善写边塞题材</div>
+                    <a href="../ip-details/celebrities/yangyifang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/tianxi/200/200" class="ip-img" alt="田锡">
+                <div class="ip-info">
+                    <div class="ip-name">田锡 | 官宦·北宋文学家</div>
+                    <div class="ip-desc">北宋政治家、文学家，940-1004年，代表作《上太宗答诏论边事》，以直谏著称</div>
+                    <a href="../ip-details/celebrities/tianxi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yuyunwen/200/200" class="ip-img" alt="虞允文">
+                <div class="ip-info">
+                    <div class="ip-name">虞允文 | 官宦·南宋名臣</div>
+                    <div class="ip-desc">南宋初期名臣，1110-1174年，指挥采石矶之战击败金军，传世墨迹有《适造帖》</div>
+                    <a href="../ip-details/celebrities/yuyunwen.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 13. 攀枝花市 -->
+            <h3 class="area-subtitle">攀枝花市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/panzhihua/200/200" class="ip-img" alt="暂无名人均可">
+                <div class="ip-info">
+                    <div class="ip-name">暂无名人均可记录</div>
+                    <div class="ip-desc">攀枝花市历史名人相关记载暂未收录，可后续补充当地近现代杰出人物</div>
+                    <a href="../ip-details/celebrities/panzhihua.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 14. 资阳市 -->
+            <h3 class="area-subtitle">资阳市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/changhong/200/200" class="ip-img" alt="苌弘">
+                <div class="ip-info">
+                    <div class="ip-name">苌弘 | 学者·教育家（资阳三贤）</div>
+                    <div class="ip-desc">东周学者、政治家，约前565-前492年，曾为孔子之师，发明“苌弘化碧”典故</div>
+                    <a href="../ip-details/celebrities/changhong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wangbao/200/200" class="ip-img" alt="王褒">
+                <div class="ip-info">
+                    <div class="ip-name">王褒 | 文士·辞赋家（资阳三贤）</div>
+                    <div class="ip-desc">西汉辞赋家，前90-前51年，资中人，与扬雄并称“渊云”，著《洞箫赋》等16篇辞赋</div>
+                    <a href="../ip-details/celebrities/wangbao.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/dongjun/200/200" class="ip-img" alt="董钧">
+                <div class="ip-info">
+                    <div class="ip-name">董钧 | 学者·经学家（资阳三贤）</div>
+                    <div class="ip-desc">东汉经学家，前12-公元63年，资阳市雁江区人，精研礼制，官至五官中郎将</div>
+                    <a href="../ip-details/celebrities/dongjun.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/chentuan/200/200" class="ip-img" alt="陈抟">
+                <div class="ip-info">
+                    <div class="ip-name">陈抟 | 僧人道士·道教学者（争议）</div>
+                    <div class="ip-desc">五代末北宋初道士，871-989年，出生地存争议，安岳有陈抟殿、墓，著《易龙图序》</div>
+                    <a href="../ip-details/celebrities/chentuan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/qinjiushao/200/200" class="ip-img" alt="秦九韶">
+                <div class="ip-info">
+                    <div class="ip-name">秦九韶 | 学者·数学家</div>
+                    <div class="ip-desc">南宋数学家，出生于安岳，著《数学九章》，发明“大衍求一术”，领先世界数百年</div>
+                    <a href="../ip-details/celebrities/qinjiushao.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangfang/200/200" class="ip-img" alt="张方">
+                <div class="ip-info">
+                    <div class="ip-name">张方 | 文士·南宋文人</div>
+                    <div class="ip-desc">南宋文人，字义立，号亨泉子，著《亨泉稿》，诗文风格清逸</div>
+                    <a href="../ip-details/celebrities/zhangfang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 15. 自贡市 -->
+            <h3 class="area-subtitle">自贡市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wangxiang/200/200" class="ip-img" alt="王庠">
+                <div class="ip-info">
+                    <div class="ip-name">王庠 | 文士·北宋文人</div>
+                    <div class="ip-desc">北宋文人、义士，著《经说》《王庠文集》五十卷（均已佚），以忠义著称</div>
+                    <a href="../ip-details/celebrities/wangxiang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhoutingjun/200/200" class="ip-img" alt="周廷俊">
+                <div class="ip-info">
+                    <div class="ip-name">周廷俊 | 文士·北宋词人</div>
+                    <div class="ip-desc">北宋士人、词人，工于作赋，娶苏辙女儿，与苏氏家族交往密切</div>
+                    <a href="../ip-details/celebrities/zhoutingjun.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yanduo/200/200" class="ip-img" alt="晏铎">
+                <div class="ip-info">
+                    <div class="ip-name">晏铎 | 文士·明代才子</div>
+                    <div class="ip-desc">明英宗时期“景泰十才子”之一，著《增注孝经》《青云集》等，善诗文</div>
+                    <a href="../ip-details/celebrities/yanduo.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 16. 甘孜藏族自治州 -->
+            <h3 class="area-subtitle">甘孜藏族自治州</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/quejidendbaze/200/200" class="ip-img" alt="却吉·登巴泽仁">
+                <div class="ip-info">
+                    <div class="ip-name">却吉·登巴泽仁 | 官宦·土司</div>
+                    <div class="ip-desc">清代德格第十二代土司，1729年创建德格印经院，保存大量藏文经版，世界文化遗产贡献者</div>
+                    <a href="../ip-details/celebrities/quejidendbaze.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/gonggajianzan/200/200" class="ip-img" alt="贡噶坚赞">
+                <div class="ip-info">
+                    <div class="ip-name">贡噶坚赞 | 僧人道士·清代喇嘛</div>
+                    <div class="ip-desc">清代著名喇嘛，主持修建塔公寺，弘扬藏传佛教，塔公寺为当地重要宗教场所</div>
+                    <a href="../ip-details/celebrities/gonggajianzan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yangyunsheng/200/200" class="ip-img" alt="杨运升">
+                <div class="ip-info">
+                    <div class="ip-name">杨运升 | 官宦·清代官员</div>
+                    <div class="ip-desc">康熙年间修建泸定桥的当地官员，工程监督，确保桥梁建成，泸定桥至今横跨大渡河</div>
+                    <a href="../ip-details/celebrities/yangyunsheng.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhaxiwangdui/200/200" class="ip-img" alt="扎西旺堆">
+                <div class="ip-info">
+                    <div class="ip-name">扎西旺堆 | 其他·清代工匠</div>
+                    <div class="ip-desc">清代当地工匠，主持修建多座丹巴古碉楼，用于防御，丹巴古碉楼群部分保存</div>
+                    <a href="../ip-details/celebrities/zhaxiwangdui.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/quejinima/200/200" class="ip-img" alt="却吉尼玛">
+                <div class="ip-info">
+                    <div class="ip-name">却吉尼玛 | 官宦·清代土司</div>
+                    <div class="ip-desc">清代甘孜土司，治理甘孜地区，兴修水利，其官寨遗址仍存，为当地历史见证</div>
+                    <a href="../ip-details/celebrities/quejinima.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 17. 广安市 -->
+            <h3 class="area-subtitle">广安市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wanghui/200/200" class="ip-img" alt="王璲">
+                <div class="ip-info">
+                    <div class="ip-name">王璲 | 官宦·明代知府</div>
+                    <div class="ip-desc">明代广安人，进士出身，官至知府，以诗文闻名，故居部分建筑遗存，为地方文物保护点</div>
+                    <a href="../ip-details/celebrities/wanghui.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/chencong/200/200" class="ip-img" alt="陈聪">
+                <div class="ip-info">
+                    <div class="ip-name">陈聪 | 其他·清代孝子</div>
+                    <div class="ip-desc">清代岳池本地孝子，因孝行被旌表，事迹见于《岳池县志》，有孝义牌坊遗存</div>
+                    <a href="../ip-details/celebrities/chencong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangpenghe/200/200" class="ip-img" alt="张鹏翮">
+                <div class="ip-info">
+                    <div class="ip-name">张鹏翮 | 官宦·清代知县（广安/绵阳）</div>
+                    <div class="ip-info">清代官员，曾任武胜知县（广安）、安岳知县（绵阳），兴教育、修水利，县衙遗址部分保留</div>
+                    <a href="../ip-details/celebrities/zhangpenghe.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/lifan/200/200" class="ip-img" alt="李蕃">
+                <div class="ip-info">
+                    <div class="ip-name">李蕃 | 文士·明代文人</div>
+                    <div class="ip-desc">明代邻水文人，著地方志，事迹载于《邻水县志》，其墓碑和诗文稿现存于当地博物馆</div>
+                    <a href="../ip-details/celebrities/lifan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/lishiying/200/200" class="ip-img" alt="李时英">
+                <div class="ip-info">
+                    <div class="ip-name">李时英 | 其他·清代乡绅</div>
+                    <div class="ip-desc">清代华蓥本地乡绅，捐资修建华蓥山宝鼎寺，事迹见《华蓥市志》，寺庙香火不断</div>
+                    <a href="../ip-details/celebrities/lishiying.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 18. 遂宁市 -->
+            <h3 class="area-subtitle">遂宁市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhaoshilin/200/200" class="ip-img" alt="赵士麟">
+                <div class="ip-info">
+                    <div class="ip-name">赵士麟 | 官宦·清代知县</div>
+                    <div class="ip-desc">清代曾任遂宁知县，整治涪江水利，主持修建的水利工程部分遗迹尚存，载于《遂宁县志》</div>
+                    <a href="../ip-details/celebrities/zhaoshilin.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/huiming/200/200" class="ip-img" alt="慧明">
+                <div class="ip-info">
+                    <div class="ip-name">慧明 | 僧人道士·明代僧人</div>
+                    <div class="ip-desc">明代僧人，创建安居寺，弘扬佛法，安居寺大殿保存较好，为佛教活动场所，载于《安居县志》</div>
+                    <a href="../ip-details/celebrities/huiming.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangwentao/200/200" class="ip-img" alt="张问陶">
+                <div class="ip-info">
+                    <div class="ip-name">张问陶 | 文士·清代文人</div>
+                    <div class="ip-desc">清代蓬溪文人，诗书双绝，事迹载于《蓬溪县志》，故居和书法碑刻现存于县文化馆</div>
+                    <a href="../ip-details/celebrities/zhangwentao.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/chenziang/200/200" class="ip-img" alt="陈子昂">
+                <div class="ip-info">
+                    <div class="ip-name">陈子昂 | 文士·唐代诗人</div>
+                    <div class="ip-desc">唐代诗人，射洪人，著《登幽州台歌》，有陈子昂读书台遗存，为纪念性建筑，载于《射洪县志》</div>
+                    <a href="../ip-details/celebrities/chenziang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/lisheng/200/200" class="ip-img" alt="李盛">
+                <div class="ip-info">
+                    <div class="ip-name">李盛 | 其他·清代盐商</div>
+                    <div class="ip-desc">清代盐商，推动大英盐业发展，事迹载于《大英县志》，其盐井遗址和宅第部分保存</div>
+                    <a href="../ip-details/celebrities/lisheng.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+
+            <!-- 成都市 -->
+            <h3 class="area-subtitle">成都市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/libing/200/200" class="ip-img" alt="李冰">
+                <div class="ip-info">
+                    <div class="ip-name">李冰 | 水利专家·战国</div>
+                    <div class="ip-desc">战国时期秦国蜀郡太守，主持修建都江堰水利工程，事迹载于《华阳国志·蜀志》，都江堰至今仍发挥作用，为世界文化遗产。</div>
+                    <a href="../ip-details/celebrities/libing.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <!-- 核心名人：严君平 -->
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yanjunping/200/200" class="ip-img" alt="严君平">
+                <div class="ip-info">
+                    <div class="ip-name">严君平 | 道家学者·汉代</div>
+                    <div class="ip-desc">汉代道家思想家，成都人，隐居卜筮于成都君平街，著《老子指归》，事迹载《华阳国志》，君平街、严君平故居为核心遗存。</div>
+                    <a href="../ip-details/celebrities/yanjunping.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <!-- 核心名人：落下闳 -->
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/luoxiahong/200/200" class="ip-img" alt="落下闳">
+                <div class="ip-info">
+                    <div class="ip-name">落下闳 | 天文学家·汉代</div>
+                    <div class="ip-desc">汉代天文学家，阆中人（属巴蜀核心区），创制《太初历》，首次将二十四节气纳入历法，事迹载《史记·历书》，有落下闳纪念馆遗存。</div>
+                    <a href="../ip-details/celebrities/luoxiahong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wanglaitong/200/200" class="ip-img" alt="王来通">
+                <div class="ip-info">
+                    <div class="ip-name">王来通 | 水利专家·明代</div>
+                    <div class="ip-desc">明代水利专家，辅助维护都江堰，事迹载于《灌县志》，其参与修建的水利设施部分遗存。</div>
+                    <a href="../ip-details/celebrities/wanglaitong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/litiaoyuan/200/200" class="ip-img" alt="李调元">
+                <div class="ip-info">
+                    <div class="ip-name">李调元 | 文士·清代</div>
+                    <div class="ip-desc">清代文人，彭州人，编纂地方志，事迹见于《彭县志》，其故居“李调元纪念馆”现存。</div>
+                    <a href="../ip-details/celebrities/litiaoyuan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhuowenjun/200/200" class="ip-img" alt="卓文君">
+                <div class="ip-info">
+                    <div class="ip-name">卓文君 | 才女·汉代</div>
+                    <div class="ip-desc">汉代才女，邛崃人，与司马相如故事，但小众于当地，事迹载《邛崃县志》，文君井遗存为旅游景点。</div>
+                    <a href="../ip-details/celebrities/zhuowenjun.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yangtinghe/200/200" class="ip-img" alt="杨廷和">
+                <div class="ip-info">
+                    <div class="ip-name">杨廷和 | 官宦·明代</div>
+                    <div class="ip-desc">明代宰相，崇州人，官至首辅，事迹见《崇庆州志》，其家族墓地保存较好。</div>
+                    <a href="../ip-details/celebrities/yangtinghe.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yuezhongqi/200/200" class="ip-img" alt="岳钟琪">
+                <div class="ip-info">
+                    <div class="ip-name">岳钟琪 | 武将·清代</div>
+                    <div class="ip-desc">清代将领，金堂人，但小众于本地，事迹载《金堂县志》，有岳公祠遗存。</div>
+                    <a href="../ip-details/celebrities/yuezhongqi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/tangqiu/200/200" class="ip-img" alt="唐求">
+                <div class="ip-info">
+                    <div class="ip-name">唐求 | 诗人·唐代</div>
+                    <div class="ip-desc">唐代诗人，双流人，隐士诗人，事迹见于《双流县志》，其墓碑和诗刻现存。</div>
+                    <a href="../ip-details/celebrities/tangqiu.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yangxiong/200/200" class="ip-img" alt="扬雄">
+                <div class="ip-info">
+                    <div class="ip-name">扬雄 | 文学家·汉代</div>
+                    <div class="ip-desc">汉代文学家，郫县人，事迹见《郫县志》，有扬雄墓和祠堂遗存。</div>
+                    <a href="../ip-details/celebrities/yangxiong.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/gongxian/200/200" class="ip-img" alt="龚贤">
+                <div class="ip-info">
+                    <div class="ip-name">龚贤 | 画家·清代</div>
+                    <div class="ip-desc">清代画家，新津人，善山水画，事迹载《新津县志》，其画作和故居部分保存。</div>
+                    <a href="../ip-details/celebrities/gongxian.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 绵阳市 -->
+            <h3 class="area-subtitle">绵阳市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/dengai/200/200" class="ip-img" alt="邓艾">
+                <div class="ip-info">
+                    <div class="ip-name">邓艾 | 名将·三国</div>
+                    <div class="ip-desc">三国名将，曾在涪城活动，事迹载《绵州志》，有邓艾墓遗存。</div>
+                    <a href="../ip-details/celebrities/dengai.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangpenghe/200/200" class="ip-img" alt="张鹏翮">
+                <div class="ip-info">
+                    <div class="ip-name">张鹏翮 | 官宦·清代</div>
+                    <div class="ip-desc">清代知县，安州人，兴修文教，事迹载《安县志》，其书院遗址保存。</div>
+                    <a href="../ip-details/celebrities/zhangpenghe.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/simaxiangru/200/200" class="ip-img" alt="司马相如">
+                <div class="ip-info">
+                    <div class="ip-name">司马相如 | 文豪·汉代</div>
+                    <div class="ip-desc">汉代文豪，三台人，事迹见于《三台县志》，有相如琴台遗存。</div>
+                    <a href="../ip-details/celebrities/simaxiangru.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/fazheng/200/200" class="ip-img" alt="法正">
+                <div class="ip-info">
+                    <div class="ip-name">法正 | 谋士·三国</div>
+                    <div class="ip-desc">三国谋士，梓潼人，事迹见《梓潼县志》，有法正墓遗存。</div>
+                    <a href="../ip-details/celebrities/fazheng.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/maerbang/200/200" class="ip-img" alt="马尔邦">
+                <div class="ip-info">
+                    <div class="ip-name">马尔邦 | 首领·清代</div>
+                    <div class="ip-desc">羌族首领，清代治理北川，事迹载《北川县志》，其官寨遗址部分保存。</div>
+                    <a href="../ip-details/celebrities/maerbang.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+
+            <!-- 达州市 -->
+            <h3 class="area-subtitle">达州市</h3>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/zhangkan/200/200" class="ip-img" alt="张堪">
+                <div class="ip-info">
+                    <div class="ip-name">张堪 | 太守·汉代</div>
+                    <div class="ip-desc">汉代巴郡太守，通川人，事迹载《达州志》，有张堪墓遗存。</div>
+                    <a href="../ip-details/celebrities/zhangkan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/lizi/200/200" class="ip-img" alt="李资">
+                <div class="ip-info">
+                    <div class="ip-name">李资 | 孝子·明代</div>
+                    <div class="ip-desc">明代孝子，达川人，因孝行闻名，事迹见于《达县志》，其孝义坊保存。</div>
+                    <a href="../ip-details/celebrities/lizi.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/wangmengzhou/200/200" class="ip-img" alt="王梦周">
+                <div class="ip-info">
+                    <div class="ip-name">王梦周 | 进士·宋代</div>
+                    <div class="ip-desc">宋代进士，开江人，官至知府，事迹见《开江县志》，其石刻碑文遗存。</div>
+                    <a href="../ip-details/celebrities/wangmengzhou.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/jiangguolin/200/200" class="ip-img" alt="江国霖">
+                <div class="ip-info">
+                    <div class="ip-name">江国霖 | 文人·清代</div>
+                    <div class="ip-desc">清代文人，大竹人，善书法，事迹载《大竹县志》，其故居和墨宝现存。</div>
+                    <a href="../ip-details/celebrities/jiangguolin.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/fenghuan/200/200" class="ip-img" alt="冯焕">
+                <div class="ip-info">
+                    <div class="ip-name">冯焕 | 文学家·汉代</div>
+                    <div class="ip-desc">汉代文学家，渠县人，事迹见于《渠县志》，有冯焕阙遗存。</div>
+                    <a href="../ip-details/celebrities/fenghuan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <!-- 补充其他所有地区名人卡片（此处省略，需替换为完整名人列表） -->
         </div>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/libing/200/200" class="ip-img" alt="李冰">
-            <div class="ip-info">
-                <div class="ip-name">李冰</div>
-                <div class="ip-desc">战国水利专家，主持修建都江堰水利工程</div>
-                <a href="../ip-details/celebrities/libing.html" class="ip-link">查看详情</a>
+    </div>
+
+    <!-- 第二板块：文化地标IP（独立滚动） -->
+    <div class="section-wrapper">
+        <div class="section-header">
+            <h2 class="section-title">文化地标IP</h2>
+        </div>
+        <div class="section-content">
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/qingchengshan/200/200" class="ip-img" alt="青城山">
+                <div class="ip-info">
+                    <div class="ip-name">青城山</div>
+                    <div class="ip-desc">道教发源地之一，严君平曾在此研学的核心地标，世界文化遗产，以“青城天下幽”闻名，包含建福宫、天师洞、老君阁等核心景点</div>
+                    <a href="../ip-details/landmarks/qingchengshan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/dujiangyan/200/200" class="ip-img" alt="都江堰">
+                <div class="ip-info">
+                    <div class="ip-name">都江堰</div>
+                    <div class="ip-desc">世界最古老水利工程，李冰治水文化的核心地标，世界文化遗产，由鱼嘴、飞沙堰、宝瓶口三大核心工程构成，至今仍发挥灌溉作用</div>
+                    <a href="../ip-details/landmarks/dujiangyan.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yongling/200/200" class="ip-img" alt="永陵">
+                <div class="ip-info">
+                    <div class="ip-name">永陵</div>
+                    <div class="ip-desc">中国唯一地上皇陵，五代前蜀后主王建陵墓，出土“二十四伎乐”石刻，完整展现五代时期宫廷乐舞文化，为五代文化核心地标</div>
+                    <a href="../ip-details/landmarks/yongling.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/leshanbuddha/200/200" class="ip-img" alt="乐山大佛">
+                <div class="ip-info">
+                    <div class="ip-name">乐山大佛</div>
+                    <div class="ip-desc">世界最大石刻弥勒佛坐像，海通禅师发起修建，世界文化与自然双重遗产，与峨眉山并称“乐峨景区”，体现巴蜀石刻艺术巅峰</div>
+                    <a href="../ip-details/landmarks/leshanbuddha.html" class="ip-link">查看详情</a>
+                </div>
+            </div>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/jinli/200/200" class="ip-img" alt="锦里">
+                <div class="ip-info">
+                    <div class="ip-name">锦里</div>
+                    <div class="ip-desc">三国文化主题商业街，依托武侯祠而建，还原蜀汉市井风貌，包含三国文化体验、巴蜀非遗展示、特色美食等核心内容</div>
+                    <a href="../ip-details/landmarks/jinli.html" class="ip-link">查看详情</a>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- 文化地标IP -->
-    <div class="ip-category">
-        <h2 class="category-title">文化地标IP</h2>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/qingchengshan/200/200" class="ip-img" alt="青城山">
-            <div class="ip-info">
-                <div class="ip-name">青城山</div>
-                <div class="ip-desc">道教发源地之一，严君平曾在此研学的核心地标</div>
-                <a href="../ip-details/landmarks/qingchengshan.html" class="ip-link">查看详情</a>
-            </div>
+    <!-- 第三板块：文旅线路IP（独立滚动） -->
+    <div class="section-wrapper">
+        <div class="section-header">
+            <h2 class="section-title">文旅线路IP</h2>
         </div>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/dujiangyan/200/200" class="ip-img" alt="都江堰">
-            <div class="ip-info">
-                <div class="ip-name">都江堰</div>
-                <div class="ip-desc">世界最古老水利工程，李冰治水文化的核心地标</div>
-                <a href="../ip-details/landmarks/dujiangyan.html" class="ip-link">查看详情</a>
+        <div class="section-content">
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/yanjunping-route/200/200" class="ip-img" alt="严君平文化旅游线路">
+                <div class="ip-info">
+                    <div class="ip-name">严君平文化旅游线路（1日）</div>
+                    <div class="ip-desc">途经君平街、严君平故居、青羊宫、青城山的道家文化体验游，含卜筮文化体验、道家养生课程、《老子》经典诵读等特色活动</div>
+                    <a href="../ip-details/routes/yanjunping-route.html" class="ip-link">查看详情</a>
+                </div>
             </div>
-        </div>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/yongling/200/200" class="ip-img" alt="永陵">
-            <div class="ip-info">
-                <div class="ip-name">永陵</div>
-                <div class="ip-desc">中国唯一地上皇陵，五代文化核心地标</div>
-                <a href="../ip-details/landmarks/yongling.html" class="ip-link">查看详情</a>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/daojia-deep-route/200/200" class="ip-img" alt="巴蜀道家文化深度游">
+                <div class="ip-info">
+                    <div class="ip-name">巴蜀道家文化深度游（3日）</div>
+                    <div class="ip-desc">D1：成都君平街→青羊宫（道家文化讲解）；D2：都江堰→青城山（太极体验+天师洞祈福）；D3：鹤鸣山（道教发源地研学），全程含专业道家文化讲师陪同</div>
+                    <a href="../ip-details/routes/daojia-deep-route.html" class="ip-link">查看详情</a>
+                </div>
             </div>
-        </div>
-    </div>
-
-    <!-- 文旅线路IP -->
-    <div class="ip-category">
-        <h2 class="category-title">文旅线路IP</h2>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/yanjunping-route/200/200" class="ip-img" alt="严君平文化旅游线路">
-            <div class="ip-info">
-                <div class="ip-name">严君平文化旅游线路</div>
-                <div class="ip-desc">途经君平街、严君平故居、青羊宫的道家文化体验游</div>
-                <a href="../ip-details/routes/yanjunping-route.html" class="ip-link">查看详情</a>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/shuili-route/200/200" class="ip-img" alt="巴蜀水利文化研学游">
+                <div class="ip-info">
+                    <div class="ip-name">巴蜀水利文化研学游（2日）</div>
+                    <div class="ip-desc">探访都江堰水利工程、东风堰、通济堰，学习李冰治水理念，含水利模型制作、灌溉体验、水利专家讲座等研学课程，适合亲子/学生群体</div>
+                    <a href="../ip-details/routes/shuili-route.html" class="ip-link">查看详情</a>
+                </div>
             </div>
-        </div>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/daojia-deep-route/200/200" class="ip-img" alt="巴蜀道家文化深度游">
-            <div class="ip-info">
-                <div class="ip-name">巴蜀道家文化深度游</div>
-                <div class="ip-desc">串联严君平故居、青城山的3天道家文化深度体验</div>
-                <a href="../ip-details/routes/daojia-deep-route.html" class="ip-link">查看详情</a>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/sanguo-route/200/200" class="ip-img" alt="巴蜀三国文化体验游">
+                <div class="ip-info">
+                    <div class="ip-name">巴蜀三国文化体验游（2日）</div>
+                    <div class="ip-desc">D1：成都武侯祠→锦里（三国文化讲解+汉服体验）；D2：剑门关→昭化古城（三国古战场研学+三国典故情景剧），沉浸式感受三国巴蜀历史</div>
+                    <a href="../ip-details/routes/sanguo-route.html" class="ip-link">查看详情</a>
+                </div>
             </div>
-        </div>
-        <div class="ip-item">
-            <img src="https://picsum.photos/seed/shuili-route/200/200" class="ip-img" alt="巴蜀水利文化研学游">
-            <div class="ip-info">
-                <div class="ip-name">巴蜀水利文化研学游</div>
-                <div class="ip-desc">探访都江堰、学习李冰治水理念的研学线路</div>
-                <a href="../ip-details/routes/shuili-route.html" class="ip-link">查看详情</a>
+            <div class="ip-item">
+                <img src="https://picsum.photos/seed/shike-route/200/200" class="ip-img" alt="巴蜀石刻艺术研学游">
+                <div class="ip-info">
+                    <div class="ip-name">巴蜀石刻艺术研学游（3日）</div>
+                    <div class="ip-desc">D1：大足石刻；D2：乐山大佛→夹江千佛岩；D3：安岳石刻，含石刻技艺体验、非遗传承人授课、石刻保护知识讲解等专业内容</div>
+                    <a href="../ip-details/routes/shike-route.html" class="ip-link">查看详情</a>
+                </div>
             </div>
         </div>
     </div>
